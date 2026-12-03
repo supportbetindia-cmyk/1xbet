@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Archivo } from "next/font/google";
 import { SiteChrome } from "@/components/SiteChrome";
 import "./globals.css";
+import Script from "next/script";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -63,6 +64,23 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${archivo.variable} h-full antialiased`}
     >
       <head>
+     <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-5GK39ZD2"
+          strategy="afterInteractive"
+        />
+
+        <Script id="google-tag-manager" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){window.dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'GTM-5GK39ZD2');
+          `}
+        </Script>
+
+
+
+
         {/*
           Scroll reveals render their hidden state into the server HTML, so
           without JS the landing copy would ship invisible. This is the whole
