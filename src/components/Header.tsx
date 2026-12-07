@@ -26,6 +26,7 @@ import {
   LifeBuoy,
   Zap,
   HomeIcon,
+  BookOpen,
 } from 'lucide-react';
 import { soundFX } from '@/lib/audio';
 import Home from '@/app/page';
@@ -95,6 +96,7 @@ export const Header: React.FC<HeaderProps> = ({
   
   const allNavLinks: NavLink[] = [
     ...primaryNavLinks,
+    { href: '/blog', label: 'Blog', icon: BookOpen },
     { href: '/provably-fair', label: 'Provably Fair', icon: ShieldCheck },
     { href: '/responsible-gaming', label: 'Player Safety', icon: LifeBuoy },
   ];

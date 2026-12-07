@@ -7,6 +7,7 @@ import React, {
   useMemo,
   useState,
 } from 'react';
+import { usePathname } from 'next/navigation';
 import { CheckCircle2, X } from 'lucide-react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
@@ -44,6 +45,9 @@ export function useSite(): SiteContextValue {
 export const SiteChrome: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
+  const pathname = usePathname();
+  const isAdmin = pathname.startsWith('/admin');
+
   const [currentUser, setCurrentUser] = useState<string | null>(null);
   const [isAuthOpen, setIsAuthOpen] = useState<boolean>(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -72,19 +76,21 @@ export const SiteChrome: React.FC<{ children: React.ReactNode }> = ({
 
   return (
     <SiteContext.Provider value={value}>
-      <Header onOpenAuth={openAuth} currentUser={currentUser} />
+      {!isAdmin && <Header onOpenAuth={openAuth} currentUser={currentUser} />}
 
       {children}
 
-      <Footer />
+      {!isAdmin && <Footer />}
 
-      <MobileTabBar />
+      {!isAdmin && <MobileTabBar />}
 
-      <AuthModal
-        isOpen={isAuthOpen}
-        onClose={() => setIsAuthOpen(false)}
-        onAuthSuccess={handleAuthSuccess}
-      />
+      {!isAdmin && (
+        <AuthModal
+          isOpen={isAuthOpen}
+          onClose={() => setIsAuthOpen(false)}
+          onAuthSuccess={handleAuthSuccess}
+        />
+      )}
 
       {toastMessage && (
         <div
