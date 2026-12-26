@@ -91,6 +91,7 @@ export const Header: React.FC<HeaderProps> = ({
     { href: '/basketball-betting', label: 'Basketball', icon: Percent },
     { href: '/badminton-betting', label: 'Badminton', icon: Feather },
     { href: '/online-casino-games', label: 'Casino', icon: Dice5 },
+    { href: '/blog', label: 'Blog', icon: Dice5 },
   ];
 
   
